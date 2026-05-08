@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlogSpace</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a class="logo" href="#">BlogSpace</a>
+      <nav class="nav-menu">
+        <a href="#featured">Featured</a>
+        <a href="#posts">Posts</a>
+        <a href="#editor">Write</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button">Dark Mode</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">HTML, CSS, and JavaScript only</p>
+          <h1>Create and manage your own blog posts.</h1>
+          <p>
+            A simple blogging platform with login UI, post management, comments,
+            likes, filters, and localStorage.
+          </p>
+        </div>
+      </section>
+
+      <section class="auth-section">
+        <div class="auth-card">
+          <div class="section-heading">
+            <p class="eyebrow">Account UI</p>
+            <h2>Login or register</h2>
+          </div>
+
+          <div class="auth-tabs">
+            <button class="tab active" id="loginTab" type="button">Login</button>
+            <button class="tab" id="registerTab" type="button">Register</button>
+          </div>
+
+          <form id="authForm" class="form-grid">
+            <input id="usernameInput" type="text" placeholder="Username" required />
+            <input id="passwordInput" type="password" placeholder="Password" required />
+            <button class="primary-btn" id="authButton" type="submit">Login</button>
+          </form>
+
+          <p class="current-user" id="currentUser">Posting as Guest</p>
+        </div>
+
+        <div class="quick-stats">
+          <article>
+            <span id="postCount">0</span>
+            <p>Posts</p>
+          </article>
+          <article>
+            <span id="commentCount">0</span>
+            <p>Comments</p>
+          </article>
+          <article>
+            <span id="likeCount">0</span>
+            <p>Likes</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="editor-section" id="editor">
+        <div class="section-heading">
+          <p class="eyebrow">Rich text style editor</p>
+          <h2 id="editorTitle">Create a new post</h2>
+        </div>
+
+        <form class="post-form" id="postForm">
+          <input id="postTitle" type="text" placeholder="Post title" required />
+
+          <div class="form-row">
+            <input id="postAuthor" type="text" placeholder="Author name" required />
+            <select id="postCategory" required>
+              <option value="">Choose category</option>
+              <option value="Technology">Technology</option>
+              <option value="Lifestyle">Lifestyle</option>
+              <option value="Travel">Travel</option>
+              <option value="Education">Education</option>
+              <option value="Design">Design</option>
+            </select>
+          </div>
+
+          <div class="editor-toolbar">
+            <span>B</span>
+            <span>I</span>
+            <span>H1</span>
+            <span>Quote</span>
+          </div>
+
+          <textarea
+            id="postContent"
+            placeholder="Write your blog content here..."
+            required
+          ></textarea>
+
+          <div class="form-actions">
+            <button class="secondary-btn" id="cancelEditButton" type="button">Cancel</button>
+            <button class="primary-btn" id="savePostButton" type="submit">Publish Post</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="featured-section" id="featured">
+        <div class="section-heading">
+          <p class="eyebrow">Most liked</p>
+          <h2>Featured posts</h2>
+        </div>
+        <div class="featured-grid" id="featuredPosts"></div>
+      </section>
+
+      <section class="posts-section" id="posts">
+        <div class="section-heading">
+          <p class="eyebrow">Explore</p>
+          <h2>All blog posts</h2>
+        </div>
+
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search posts by title..." />
+          <select id="categoryFilter">
+            <option value="All">All categories</option>
+          </select>
+          <select id="authorFilter">
+            <option value="All">All authors</option>
+          </select>
+        </div>
+
+        <div class="blog-grid" id="blogList"></div>
+      </section>
+    </main>
+
+    <template id="postTemplate">
+      <article class="blog-card">
+        <div class="card-top">
+          <span class="category"></span>
+          <button class="like-btn" type="button"></button>
+        </div>
+        <h3></h3>
+        <p class="post-meta"></p>
+        <p class="post-preview"></p>
+        <div class="card-actions">
+          <button class="secondary-btn small edit-btn" type="button">Edit</button>
+          <button class="danger-btn small delete-btn" type="button">Delete</button>
+        </div>
+        <div class="comments">
+          <h4>Comments</h4>
+          <div class="comment-list"></div>
+          <form class="comment-form">
+            <input type="text" placeholder="Add a comment..." required />
+            <button class="primary-btn small" type="submit">Add</button>
+          </form>
+        </div>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
